@@ -1,20 +1,11 @@
 import { rewritePromptWorkflow } from "./prompt-rewriter";
 
-export type PromptDetails = {
-  background: string;
-  constraints: string;
-};
-
-export function generateHomePrompt(input: string, details?: PromptDetails) {
+export function generateHomePrompt(input: string) {
   const original = input.trim();
   const request = original.split(/[\r\n：:]/, 1)[0];
-  const extra = [
-    details?.background.trim() && `补充背景：${details.background.trim()}`,
-    details?.constraints.trim() && `补充限制：${details.constraints.trim()}`,
-  ].filter(Boolean).join("\n");
-  const source = extra ? `${original}\n\n${extra}` : original;
+  const isMeetingAction = /(会议|会谈|讨论)(纪要|记录|笔记)/.test(request) && /(行动|待办|任务|跟进)/.test(request);
 
-  if (/(会议|会谈|讨论)(纪要|记录|笔记)/.test(request) && /(行动|待办|任务|跟进)/.test(request)) {
+  if (isMeetingAction) {
     return {
       prompt: `## 任务
 根据下方的原始需求和会议内容，整理一份会后行动清单。每项行动单独列出。
@@ -28,16 +19,15 @@ export function generateHomePrompt(input: string, details?: PromptDetails) {
 - 不添加纪要中没有提到的任务、人员或承诺。
 
 ## 原始需求与资料
-${source}`,
+${original}`,
       summary: "明确了行动清单的字段，并给出了缺失负责人和截止时间的处理规则。",
     };
   }
 
-  const workflow = rewritePromptWorkflow(source, "通用增强");
-  const key = workflow.recommendedKey === "template" ? "advanced" : workflow.recommendedKey;
-
+  const draft = rewritePromptWorkflow(original, "通用增强");
+  const key = draft.recommendedKey === "template" ? "advanced" : draft.recommendedKey;
   return {
-    prompt: workflow.result[key].replace(/^\*\*优化后提示词\*\*\s+/, ""),
+    prompt: draft.result[key].replace(/^\*\*优化后提示词\*\*\s+/, ""),
     summary: key === "basic"
       ? "整理了任务目标和输出格式，并补充了信息不足时的处理方式。"
       : "补充了角色、任务步骤和输出约束，方便直接交给 AI 执行。",

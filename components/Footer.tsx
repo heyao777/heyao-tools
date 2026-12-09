@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 export function Footer() {
   const pathname = usePathname();
-  if (pathname === "/") return null;
+  if (pathname === "/" || pathname === "/tools" || pathname.startsWith("/tools/")) return null;
 
   return (
     <footer className="border-t border-[#D8E7E1] bg-white/82 backdrop-blur">

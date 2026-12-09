@@ -13,12 +13,10 @@ const principles = [
 ];
 
 const architecture = [
-  "首页：从一句需求生成一条可编辑、可复制的提示词。",
-  "工具箱总览：支持搜索、分类筛选、最近使用和收藏空状态。",
-  "Prompt 诊断改写：识别任务、诊断缺失信息、生成可编辑 Prompt。",
-  "角色生成器：生成角色卡、系统提示词、示例开场白和使用边界。",
-  "文本清洗：按轻度、标准、深度模式整理文本并显示处理记录。",
-  "求职表达：把经历整理成简历、面试和自我介绍版本。",
+  "首页：从一句需求起草一条可编辑、可复制的提示词。",
+  "工具箱：在提示词诊断改写和求职表达之间直接切换。",
+  "提示词诊断改写：检查已有提示词，按问题补齐信息，再生成修订稿。",
+  "求职表达：根据所选场景整理经历，保留原文里的实际数据。",
 ];
 
 const expectedActions = [
@@ -90,7 +88,7 @@ export default function CaseStudyPage() {
           <Card>
             <h2 className="text-lg font-bold text-slate-950">产品目标</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              河妖 HeYao Tools 希望把重复的文字处理、Prompt 编写、文本清洗和求职表达流程沉淀成可点击的小工具，减少每次从零组织语言的成本。
+              河妖 HeYao Tools 把提示词诊断改写和求职表达放进同一个工作台，减少从零组织语言的成本。
             </p>
           </Card>
           <Card>
@@ -139,7 +137,7 @@ export default function CaseStudyPage() {
           <Card>
             <h2 className="text-lg font-bold text-slate-950">隐私说明</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              当前工具优先在本地处理用户输入，不主动保存用户内容。最近使用记录仅保存在当前浏览器的 localStorage 中。若未来加入登录、云端历史或付费功能，将明确提示数据用途。
+              当前工具在浏览器内处理用户输入。新版工作台的输入和结果只保留在当前页面会话中。
             </p>
           </Card>
           <Card>

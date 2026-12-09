@@ -18,14 +18,14 @@ export default function AboutPage() {
           <Card>
             <h2 className="text-lg font-bold text-slate-950">河妖是什么</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              河妖 HeYao Tools 是一个个人中文 AI 效率工具箱。它把 Prompt 诊断改写、角色提示词生成、文本清洗和求职表达这些高频任务做成独立工具，让用户能更快输入、检查、修改和复制结果。
+              河妖 HeYao Tools 是一个中文提示词与求职表达工具箱。输入需求或经历，就可以检查、调整并复制结果。
             </p>
           </Card>
 
           <Card>
             <h2 className="text-lg font-bold text-slate-950">为什么做这个工具</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              我在使用 AI 学习、写作和准备求职材料时，发现很多流程会反复出现：写 Prompt、补充角色、整理文本、改写经历、复制到不同平台。河妖的目标是把这些重复流程变成稳定、清爽、可复用的小工具。
+              我在用 AI 写作和准备求职材料时，经常需要重新组织提示词和个人经历。河妖把这两个流程整理成可以反复使用的工作台。
             </p>
           </Card>
 
