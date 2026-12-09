@@ -6,6 +6,7 @@ import { navItems } from "@/data/tools";
 
 export function Header() {
   const pathname = usePathname();
+  if (pathname === "/") return null;
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#D8E7E1] bg-white/88 shadow-[0_12px_30px_rgba(6,63,58,0.04)] backdrop-blur-xl">
